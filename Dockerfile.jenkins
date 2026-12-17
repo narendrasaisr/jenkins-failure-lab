@@ -25,4 +25,12 @@ RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 # bake in an admin user or disable security here.
 # ----------------------------------------------------------------------------
 
+# ----------------------------------------------------------------------------
+# Sample app baked into the image (for OFFLINE pipelines)
+# ----------------------------------------------------------------------------
+# The offline Jenkinsfiles (Jenkinsfile.offline*) use "Pipeline script" pasted
+# directly in the job, so there is no SCM checkout and no mounted workspace.
+# Their Checkout stage copies the app from this baked-in location instead.
+COPY --chown=jenkins:jenkins app /usr/share/jenkins/lab-app
+
 USER jenkins
