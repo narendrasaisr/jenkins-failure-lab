@@ -57,7 +57,7 @@ pipeline {
                     rm -rf build
                     mkdir -p build
                     # Inject the real version into a copy of the page (simulated build step).
-                    sed "s/APP_VERSION/'"${APP_VERSION}"'/g" app/index.html > build/index.html
+                    sed "s/APP_VERSION/${APP_VERSION}/g" app/index.html > build/index.html
                     echo "[Build] Wrote build/index.html"
                 '''
             }
@@ -79,8 +79,8 @@ pipeline {
                 echo "==> [Package] Creating artifact ${ARTIFACT_NAME}..."
                 sh '''
                     set -e
-                    tar -czf "'"${ARTIFACT_NAME}"'" -C build index.html
-                    echo "[Package] Created '"${ARTIFACT_NAME}"'"
+                    tar -czf "${ARTIFACT_NAME}" -C build index.html
+                    echo "[Package] Created ${ARTIFACT_NAME}"
                 '''
                 archiveArtifacts artifacts: "${ARTIFACT_NAME}", fingerprint: true
             }
