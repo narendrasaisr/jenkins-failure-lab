@@ -1,0 +1,28 @@
+# Jenkins Failure Investigation Lab — controller image.
+#
+# Based on the official Jenkins LTS image (pinned, not :latest) and
+# pre-installs the plugins the lab pipelines need so the demo is
+# reproducible on a fresh machine.
+#
+# Pinned tag: jenkins/jenkins:2.580.3-lts-jdk21
+#   - LTS line, long-term supported.
+#   - JDK 21 is the current Jenkins-supported LTS Java.
+#   - This patch level satisfies the plugin prerequisites (some plugins now
+#     require core >= 2.516.3 / 2.528.1); older LTS patches fail to resolve.
+FROM jenkins/jenkins:2.580.3-lts-jdk21
+
+# ----------------------------------------------------------------------------
+# Plugins
+# ----------------------------------------------------------------------------
+# jenkins-plugin-cli reads a plain list and resolves transitive deps.
+# These cover: Declarative Pipeline, Git checkout, and a friendlier UI.
+COPY --chown=jenkins:jenkins plugins.txt /usr/share/jenkins/ref/plugins.txt
+RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
+
+# ----------------------------------------------------------------------------
+# We KEEP the first-run setup wizard enabled on purpose. The lab teaches the
+# secure admin bootstrap (retrieving the initialAdminPassword), so we do NOT
+# bake in an admin user or disable security here.
+# ----------------------------------------------------------------------------
+
+USER jenkins

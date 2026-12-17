@@ -1,0 +1,39 @@
+# Jenkins Failure Investigation Lab — local-only Docker Compose stack.
+# Starts a single Jenkins LTS controller with a persistent home volume,
+# an isolated bridge network, and a mounted local "deploy target" dir.
+#
+# NOTE: This is a LEARNING lab. It is bound to 127.0.0.1 only — it is NOT
+# meant to be exposed to the public internet.
+
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile.jenkins
+    image: jenkins-failure-lab:lts
+    container_name: jenkins-failure-lab
+    restart: unless-stopped
+    # Bind to loopback only so the lab is never reachable from the network.
+    ports:
+      - "127.0.0.1:8080:8080"   # Web UI
+      - "127.0.0.1:50000:50000" # Inbound agent port (unused but standard)
+    volumes:
+      # Persistent Jenkins home (jobs, config, plugins, build history).
+      - jenkins_home:/var/jenkins_home
+      # Local-only "deployment" target. The pipeline's Deploy stage writes here.
+      - ./evidence/deploy:/var/lab-deploy
+    networks:
+      - jenkins-lab-net
+    environment:
+      # Skip the setup wizard is intentionally NOT set — we keep the secure
+      # first-run wizard so the user retrieves the admin password themselves.
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true"
+
+networks:
+  jenkins-lab-net:
+    name: jenkins-lab-net
+    driver: bridge
+
+volumes:
+  jenkins_home:
+    name: jenkins-failure-lab_home

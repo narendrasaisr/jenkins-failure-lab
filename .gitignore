@@ -1,0 +1,21 @@
+# ---- OS / editor noise ----
+.DS_Store
+*.swp
+.idea/
+*.iml
+
+# ---- Lab runtime artifacts (never commit) ----
+# The local deploy target the pipeline writes into.
+evidence/deploy/
+# Any generated build artifacts / packages.
+*.tar.gz
+*.zip
+build/
+dist/
+
+# ---- Secrets / credentials (must never be committed) ----
+# The Jenkins initial admin password or any exported secrets.
+secrets/
+*.secret
+initialAdminPassword
+admin-password.txt

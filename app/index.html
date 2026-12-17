@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Simplified — Demo App</title>
+  <style>
+    body {
+      font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0e1116;
+      color: #e6edf3;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .card {
+      text-align: center;
+      padding: 2.5rem 3rem;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      background: #161b22;
+    }
+    h1 { margin: 0 0 .5rem; }
+    .version { color: #7ee787; font-weight: bold; }
+    small { color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🚀 Deployed by Jenkins</h1>
+    <p>Sample app for the <strong>"I Broke a Jenkins Pipeline"</strong> lab.</p>
+    <p>Build version: <span class="version">APP_VERSION</span></p>
+    <small>Local lab only — not a production deployment.</small>
+  </div>
+</body>
+</html>

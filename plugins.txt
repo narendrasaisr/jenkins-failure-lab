@@ -1,0 +1,16 @@
+# Jenkins plugins required by the lab pipelines.
+# Versions are omitted so the plugin CLI pulls versions compatible with the
+# pinned Jenkins LTS core above. Pin here too if you want full reproducibility.
+
+# --- Declarative Pipeline (the Jenkinsfile engine) ---
+workflow-aggregator
+pipeline-stage-view
+
+# --- Git checkout ---
+git
+
+# --- Quality-of-life / modern UI ---
+configuration-as-code
+credentials-binding
+timestamper
+ws-cleanup
